@@ -197,10 +197,5 @@ The app was tested with 15+ realistic client messages: very short, messy, detail
 3. Add the four environment variables above in the site settings, then deploy.
 4. After any change to environment variables, trigger a new deploy.
  
-## Ideas for next steps
- 
-- Paste the client's reply and update the brief automatically
-- Scope-change guard: price new requests that fall outside the confirmed scope
-- Readiness score and PDF export
-- Brief history
+
  
