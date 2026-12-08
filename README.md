@@ -4,7 +4,7 @@
  
 BriefReady turns one pasted client message (WhatsApp, Slack or email) into an editable project brief. Its one rule: **never treat a guess as a fact.** Every confirmed point quotes the client's exact words, vague phrases are called out, and anything missing stays marked *To be confirmed*.
  
-> Live demo: add your Netlify link here
+> Live demo: https://briefreadysensors.netlify.app/
  
 **Team Sensors:** Anish Tiwari, Syed Zunaid Ahmed, Srijan Chakraborty, Suchhanda Mazumder
  
