@@ -1,5 +1,5 @@
 import { URGENT_DAYS, type DeadlineInfo } from "@/lib/urgency";
-import { detectUrgency, detectDeadline, type DeadlineInfo } from "@/lib/urgency";
+
 interface Props {
   matches: string[];
   deadline: DeadlineInfo | null;
