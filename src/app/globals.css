@@ -1,26 +1,88 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Cream palette: re-tints white and the stone grays across the whole site */
+@theme {
+  --color-white: #fffdf8;
+  --color-stone-50: #f7f1e5;
+  --color-stone-100: #f0e8d8;
+  --color-stone-200: #e7dcc7;
+  --color-stone-300: #d8c9ae;
+  --color-stone-400: #b3a58d;
+  --color-stone-500: #8a7d68;
+  --color-stone-600: #6b604f;
+  --color-stone-700: #4f4639;
+  --color-stone-800: #38312a;
+  --color-stone-900: #2a241d;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html {
+  color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* Cream page with a faint square grid */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f9f3e7;
+  background-image:
+    linear-gradient(rgba(138, 125, 104, 0.13) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(138, 125, 104, 0.13) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-attachment: fixed;
+  color: #2a241d;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+/* One shared look for every box */
+.card {
+  background: var(--color-white);
+  border: 1px solid var(--color-stone-200);
+  border-radius: 1rem;
+  box-shadow: 0 1px 2px rgba(90, 70, 40, 0.05), 0 6px 20px rgba(90, 70, 40, 0.06);
+}
+
+/* Smooth interactions */
+button,
+input,
+select,
+textarea {
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, color 0.15s ease,
+    transform 0.15s ease;
+}
+button {
+  cursor: pointer;
+}
+button:not(:disabled):hover {
+  transform: translateY(-1px);
+}
+button:not(:disabled):active {
+  transform: translateY(0) scale(0.98);
+}
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(120, 90, 50, 0.15);
+}
+
+/* Cream glow + warm grid that follow the mouse */
+.mouse-glow {
+  --mx: 50vw;
+  --my: 40vh;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(260px circle at var(--mx) var(--my), rgba(255, 214, 120, 0.7), rgba(255, 214, 120, 0) 100%),
+    radial-gradient(800px circle at var(--mx) var(--my), rgba(255, 228, 160, 0.75), rgba(255, 228, 160, 0) 70%);
+}
+.mouse-glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(150, 110, 50, 0.38) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(150, 110, 50, 0.38) 1px, transparent 1px);
+  background-size: 32px 32px;
+  -webkit-mask-image: radial-gradient(420px circle at var(--mx) var(--my), #000 0%, transparent 100%);
+  mask-image: radial-gradient(420px circle at var(--mx) var(--my), #000 0%, transparent 100%);
 }
